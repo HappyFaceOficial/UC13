@@ -1,27 +1,30 @@
-import {useState} from 'react'
-import "./PainelMainConsulta.css"
+import {useState} from 'react';
+import "./PainelMainConsulta.css";
 import { CiSearch } from "react-icons/ci";
+import { RxUpdate } from "react-icons/rx";
 
 const PainelMainConsulta = () => {
-
     const [filtroDescricao,setFiltroDescricao]=useState("");
-    const [filtroCodigoInterno,setFiltroCodigoInterno]=useState("");
-    const [filtroCodigoBarra,setFiltroCodigoBarra]=useState("");
+    const [filtroCodigoInterno,setfiltroCodigoInterno]=useState("");
     const [filtroClassificacaoFiscal,setFiltroClassificacaoFiscal]=useState("");
+
 
     const listaNcm=[
         {cod:"0101.21.00"},
         {cod:"0101.29.00"},
-        {cod:"0102.21.10"},
-        {cod:"0102.21.90"}
+        {cod:"0102.10.10"},
+        {cod:"0102.10.90"},
+        {cod:"0101.21.00"},
+        {cod:"0101.29.00"},
+        {cod:"0102.10.10"}
     ]
 
-    const produtos = [
+    const listaProdutos = [
         {
             produto: "Notebook Dell 15'",
             codigoInterno: "DLL1542",
             unidade: "UN",
-            ncm: "8471.30.34",
+            ncm: "0101.21.00",
             quantidade: 3,
             precoVenda: 4299.90,
             valorTotal: 12899.70
@@ -30,7 +33,7 @@ const PainelMainConsulta = () => {
             produto: "Mouse Wireless",
             codigoInterno: "MSW2022",
             unidade: "UN",
-            ncm: "8471.60.25",
+            ncm: "0101.29.00",
             quantidade: 10,
             precoVenda: 129.90,
             valorTotal: 1299.00
@@ -39,7 +42,7 @@ const PainelMainConsulta = () => {
             produto: "Teclado Mecânico",
             codigoInterno: "TKB3020",
             unidade: "UN",
-            ncm: "8471.60.25",
+            ncm: "0102.10.10",
             quantidade: 5,
             precoVenda: 349.90,
             valorTotal: 1749.50
@@ -48,7 +51,7 @@ const PainelMainConsulta = () => {
             produto: "Monitor 24' LED",
             codigoInterno: "MON24LED",
             unidade: "UN",
-            ncm: "8528.72.00",
+            ncm: "0102.10.90",
             quantidade: 2,
             precoVenda: 899.90,
             valorTotal: 1799.80
@@ -57,84 +60,96 @@ const PainelMainConsulta = () => {
             produto: "Impressora Multifuncional",
             codigoInterno: "IMP2021",
             unidade: "UN",
-            ncm: "8443.31.00",
+            ncm: "0101.21.00",
             quantidade: 1,
             precoVenda: 599.90,
             valorTotal: 599.90
         }
     ];
-
-const consultaFiltrada= listaProdutos.filter((prod)=>{
-    return(prod.condigoInterno.includes(filtroCodigoInterno) &&
-    (prod?prod.produto===filtroDescricao:true)
-
-
-
+    
+ const consultaFiltrada= listaProdutos.filter((prod)=>{
+    return(  
+        prod.codigoInterno.toLowerCase().includes(filtroCodigoInterno.toLowerCase())
+     &&
+    (filtroDescricao ? prod.produto.toLowerCase().includes( filtroDescricao) : true) 
+    &&
+    (filtroClassificacaoFiscal ? prod.ncm === filtroClassificacaoFiscal : true)
+        
     )
-
-})
-
+    
+ })
+    
   return (
 
+    
+
     <div className='containerConsulta'>
-      
-      <div className='filtro'>
 
-            <input type="text" placeholder='Descrição do produto' value={filtroDescricao} onChange={(e)=>setFiltroDescricao(e.target.value)}/>
-            <input type="text" placeholder='Codigo Interno' value={filtroCodigoInterno} onChange={(e)=>setFiltroCodigoInterno(e.target.value)}/>
-            <input type="text" placeholder='Codigo de Barra' value={filtroCodigoBarra} onChange={(e)=>setFiltroCodigoBarra(e.target.value)}/>
-            <input type="text" placeholder='Classificação Fiscal' value={filtroClassificacaoFiscal} onChange={(e)=>setFiltroClassificacaoFiscal(e.target.value)}/>
+        <div className='filtro'>
+            <input 
+            type="text"
+            placeholder='Descrição do Produto' 
+            value={filtroDescricao}
+            onChange={(e)=>setFiltroDescricao(e.target.value)}
+            />
 
-      </div>
+            <input 
+            type="text"
+            placeholder='Código Interno' 
+            value={filtroCodigoInterno}
+            onChange={(e)=>setfiltroCodigoInterno(e.target.value)}
+            />
+  
+            <select
+            value={filtroClassificacaoFiscal}
+            onChange={(e)=>setFiltroClassificacaoFiscal(e.target.value)}
+            >
+                <option value="">Pesquisar</option>
 
-      <div className='containerTableConsulta'>
+                {listaNcm.map((ncm,index)=>(
+                    <option key={index} value={ncm.cod}>{ncm.cod}</option>
+            ))}
 
-        <table>
+            </select>
 
-            <thead>
+            <button> <RxUpdate/><span></span>Atualizar</button>
 
-                <tr>
-                    <th>Produto</th>
-                    <th>Código <br/> Interno</th>
-                    <th>Unidade</th>
-                    <th>NCM</th>
-                    <th>Quantidade</th>
-                    <th>Preço <br/> Venda (R$)</th>
-                    <th>Valor <br/> Total (R$)</th>
-                </tr>
-
-            </thead>
-
-            <tbody>
-                {consultaFiltrada.map((row,index)=>(
+        </div>
+        
+        <div className='containerTableConsulta'>
+            <table>
+                <thead>
                     <tr>
-                        <th>{row.produto}</th>
-                        <th>{row.codigoInterno}</th>
-                        <th>{row.unidade}</th>
-                        <th>{row.ncm}</th>
-                        <th>{row.quantidade}</th>
-                        <th>{row.precoVenda}</th>
-                        <th>{row.valorTotal}</th>
+                        <th>Produto</th>
+                        <th>Código<br />Interno</th>
+                        <th>Unidade</th>
+                        <th>NCM</th>
+                        <th>Quantidade</th>
+                        <th>Preço<br />Venda (R$)</th>
+                        <th>Valor<br />Total (R$)</th>
                     </tr>
-                ))}
 
-            </tbody>
+                </thead>
+                <tbody>
+                    {consultaFiltrada.map((row,index)=>(
+                        <tr key={index}>
+                            <td>{row.produto}</td>
+                            <td>{row.codigoInterno}</td>
+                            <td>{row.unidade}</td>
+                            <td>{row.ncm}</td>
+                            <td>{row.quantidade}</td>
+                            <td>{row.precoVenda}</td>
+                            <td>{row.valorTotal}</td>
+                         </tr>
+                    ))}
 
-        </table>
+                </tbody>
 
-      </div>
 
-      <select value={filtroClassificacaoFiscal} onChange={(e)=>setFiltroClassificacaoFiscal(e.target.value)}>
+            </table>
 
-        <option value="">Pesquisa</option>
+        </div>
 
-        {listaNcm.map((ncm,index)=>(
-            <option key={index} value={ncm.cod}>{ncm.cod}</option>
-        ))}
-
-      </select>
-
-      <button><CiSearch /> Pesquisar</button>
 
     </div>
   )
