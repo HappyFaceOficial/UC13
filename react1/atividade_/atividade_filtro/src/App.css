@@ -1,0 +1,75 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.TabelaFiltragem {
+  height: 50px;
+  background-color: rgb(247, 212, 116);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.filtros {
+  border-radius: 5px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.filtros:focus {
+  border-color: rgb(240, 178, 63);
+}
+
+.tabela {
+  background-color: rgb(255, 237, 189);
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.tabela th, .tabela td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+.tabela th {
+  background-color: rgb(240, 178, 63);
+  color: #333;
+}
+
+.tabela tr:hover {
+  background-color: rgb(255, 230, 180);
+}
+
+button {
+  background-color: rgb(240, 178, 63);
+  color: #333;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: rgb(220, 160, 50);
+}
+
+.blocosTabela {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: rgb(255, 219, 143);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-top: 15px;
+}
